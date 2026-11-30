@@ -7,8 +7,10 @@ import { comision, aranceles } from '../content/sitio.mjs';
 
 const equipos = [
   { id: 'hockey-damas', nombre: 'Damas A' },
-  { id: 'hockey-caballeros', nombre: 'Caballeros A' },
   { id: 'hockey-damas-b', nombre: 'Damas B' },
+  { id: 'hockey-damas-c', nombre: 'Damas C' },
+  { id: 'hockey-damas-d', nombre: 'Damas D' },
+  { id: 'hockey-caballeros', nombre: 'Caballeros A' },
   { id: 'hockey-caballeros-b', nombre: 'Caballeros B' },
 ];
 

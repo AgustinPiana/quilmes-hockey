@@ -141,8 +141,10 @@
   const necesitaDatos = $('[data-proximo], [data-resultados], [data-equipos], [data-panel]');
   const nombres = {
     'hockey-damas': 'Damas A',
-    'hockey-caballeros': 'Caballeros A',
     'hockey-damas-b': 'Damas B',
+    'hockey-damas-c': 'Damas C',
+    'hockey-damas-d': 'Damas D',
+    'hockey-caballeros': 'Caballeros A',
     'hockey-caballeros-b': 'Caballeros B',
   };
   const orden = Object.keys(nombres);
