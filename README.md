@@ -12,7 +12,7 @@ npm run dev                   # genera y sirve en http://localhost:4321
 | Qué | Archivo |
 | --- | --- |
 | Links, trámites del pie, redes, contacto, sedes, sponsors, federaciones, comisión, aranceles | `content/sitio.mjs` |
-| Novedades (la primera de la lista es la destacada) | `content/novedades.mjs` |
+| Novedades | Panel: https://quilmes-hockey.sanity.studio (respaldo: `content/novedades.mjs`) |
 | Línea de tiempo, olímpicos y seleccionados | `content/historia.mjs` |
 | Galería de fotos | `content/fotos.mjs` (fotos en `src/img/`) |
 | Textos y estructura de cada página | `scripts/paginas.mjs` |
@@ -37,3 +37,12 @@ El dominio que se usa en canonical, sitemap y miniaturas está en `sitio.url` (`
 2. Subir **el contenido** de `dist/` (no la carpeta) a `public_html`, incluido el archivo oculto `.htaccess`.
 
 El `.htaccess` hace lo mismo que `vercel.json`: direcciones sin `.html`, redirecciones del sitio anterior, HTTPS con `www`, página 404 y caché de imágenes.
+
+## Novedades (panel de carga)
+
+Las notas se cargan en **https://quilmes-hockey.sanity.studio** (Sanity, proyecto `5jqsrk6i`, dataset público `production`).
+Al generar el sitio, `scripts/sanity.mjs` lee las notas publicadas y arma una página por nota. Si el panel no responde, se usan las de `content/novedades.mjs`.
+
+- **Sumar gente del club:** sanity.io/manage → proyecto Quilmes Hockey → Members → Invite (rol Editor).
+- **Que la web se actualice al publicar:** webhook de Sanity que llama al Deploy Hook de Vercel.
+- **Cambiar el formulario:** `studio/schemas/novedad.js`, después `cd studio && npx sanity deploy`.

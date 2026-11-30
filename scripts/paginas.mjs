@@ -1,6 +1,6 @@
 // Contenido de cada página. Devuelve una lista que build.mjs convierte en HTML.
 
-import { esc, img, icono, escudo, fechaNota, enlaceAttrs, externo, botonesRedes, redesActivas } from './build.mjs';
+import { esc, img, icono, escudo, fechaNota, enlaceAttrs, externo, botonesRedes, redesActivas, abs } from './build.mjs';
 import { hitos, figuras, seleccionados, leonas1959 } from '../content/historia.mjs';
 import { albumes } from '../content/fotos.mjs';
 import { comision, aranceles } from '../content/sitio.mjs';
@@ -15,7 +15,7 @@ const equipos = [
 function tarjetaNota(n, { grande = false, carga = 'lazy' } = {}) {
   return `<article class="nota${grande ? ' nota-grande' : ''}">
     <a href="/novedades/${n.slug}" class="nota-link">
-      <div class="nota-foto">${img(n.imagen, '', { carga })}</div>
+      <div class="nota-foto">${img(n.imagen, '', { carga, foco: n.foco })}</div>
       <div class="nota-txt">
         <p class="nota-meta"><span>${esc(n.categoria)}</span>${n.fecha ? `<time datetime="${n.fecha}">${fechaNota(n)}</time>` : `<span>${esc(n.etiqueta || '')}</span>`}</p>
         <h3>${esc(n.titulo)}</h3>
@@ -212,7 +212,8 @@ export function paginas({ sitio, contacto, accesos, federaciones, sponsors, nove
       titulo: n.titulo,
       descripcion: n.resumen,
       imagen: n.imagen,
-      imagenAlt: n.titulo,
+      imagenSocial: n.imagenSocial,
+      imagenAlt: n.imagenAlt || n.titulo,
       tipo: 'article',
       prioridad: 0.6,
       modificado: n.fecha || undefined,
@@ -226,7 +227,7 @@ export function paginas({ sitio, contacto, accesos, federaciones, sponsors, nove
           '@type': 'NewsArticle',
           headline: n.titulo,
           description: n.resumen,
-          image: [sitio.url + n.imagen],
+          image: [abs(n.imagenSocial || n.imagen)],
           ...(n.fecha ? { datePublished: n.fecha } : {}),
           author: { '@type': 'Organization', name: 'Quilmes Atlético Club · Hockey', url: sitio.url },
           publisher: { '@id': `${sitio.url}/#organizacion` },
@@ -241,7 +242,7 @@ export function paginas({ sitio, contacto, accesos, federaciones, sponsors, nove
     <h1>${esc(n.titulo)}</h1>
     <p class="art-bajada">${esc(n.resumen)}</p>
   </header>
-  <figure class="art-foto ancho">${img(n.imagen, n.titulo, { carga: 'eager' })}</figure>
+  <figure class="art-foto ancho">${img(n.imagen, n.imagenAlt || n.titulo, { carga: 'eager', foco: n.foco })}</figure>
   <div class="art-cuerpo ancho-texto">
     ${n.cuerpo}
     ${n.enlace ? `<p><a class="btn btn-azul" href="${n.enlace.url}"${enlaceAttrs(n.enlace.url)}>${esc(n.enlace.texto)} ${icono(externo(n.enlace.url) ? 'externo' : 'flecha')}</a></p>` : ''}

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { sitio, contacto, redes, accesos, federaciones, sponsors } from '../content/sitio.mjs';
 import { novedades } from '../content/novedades.mjs';
 import { paginas } from './paginas.mjs';
+import { cargarNovedades } from './sanity.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(raiz, 'src');
@@ -18,6 +19,9 @@ export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const tamanos = new Map();
+// Para fotos que vienen de afuera (panel de novedades) se registra la medida conocida
+export const registrarMedida = (url, w, h) => tamanos.set(url, { w, h });
+export const abs = (url) => (/^https?:\/\//.test(url) ? url : sitio.url + url);
 // Lee ancho y alto de un JPEG para evitar saltos de diseño al cargar.
 export function medida(ruta) {
   if (tamanos.has(ruta)) return tamanos.get(ruta);
@@ -41,9 +45,9 @@ export function medida(ruta) {
   return r;
 }
 
-export function img(ruta, alt, { clase = '', carga = 'lazy', sizes = '' } = {}) {
+export function img(ruta, alt, { clase = '', carga = 'lazy', sizes = '', foco = '' } = {}) {
   const { w, h } = medida(ruta);
-  return `<img src="${ruta}" alt="${esc(alt)}" width="${w}" height="${h}"${clase ? ` class="${clase}"` : ''} loading="${carga}" decoding="async"${sizes ? ` sizes="${sizes}"` : ''}>`;
+  return `<img src="${ruta}" alt="${esc(alt)}" width="${w}" height="${h}"${clase ? ` class="${clase}"` : ''}${foco ? ` style="object-position:${foco}"` : ''} loading="${carga}" decoding="async"${sizes ? ` sizes="${sizes}"` : ''}>`;
 }
 
 const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -192,7 +196,7 @@ const jsonLdOrg = {
 function documento(p) {
   const url = sitio.url + (p.ruta === '/' ? '/' : p.ruta);
   const titulo = p.ruta === '/' ? `${sitio.nombreLargo} | Hockey cervecero desde 1911` : `${p.titulo} | ${sitio.nombre}`;
-  const imagen = sitio.url + (p.imagen || '/og.jpg');
+  const imagen = abs(p.imagenSocial || p.imagen || '/og.jpg');
   const ld = [jsonLdOrg, ...(p.jsonLd || [])];
   if (p.migas) {
     ld.push({
@@ -224,7 +228,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" co
 <meta property="og:description" content="${esc(p.descripcion)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${imagen}">
-${p.imagen ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'}
+${p.imagen && !p.imagenSocial ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'}
 <meta property="og:image:alt" content="${esc(p.imagenAlt || 'Escudo del Quilmes Atlético Club · Hockey')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@HockeyQuilmesAC">
@@ -264,7 +268,8 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(src, dist, { recursive: true });
 
-const lista = paginas({ sitio, contacto, redes, accesos, federaciones, sponsors, novedades });
+const notas = await cargarNovedades(sitio.sanity, novedades, registrarMedida);
+const lista = paginas({ sitio, contacto, redes, accesos, federaciones, sponsors, novedades: notas });
 const urls = [];
 for (const p of lista) {
   const destino = p.archivo || (p.ruta === '/' ? 'index.html' : `${p.ruta.slice(1)}.html`);
