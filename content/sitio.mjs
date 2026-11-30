@@ -8,7 +8,7 @@ export const sitio = {
   descripcion:
     'Sitio oficial del hockey del Quilmes Atlético Club. Hockey cervecero desde 1911: novedades, partidos, historia, fotos, inscripciones y sponsors.',
   // Datos en vivo de la AHBA (los genera el sitio Agenda del Cervecero cada pocas horas)
-  datosPartidos: 'https://quilmes-sigma.vercel.app/data/quilmes.json',
+  datosPartidos: 'https://quilmes-agenda.vercel.app/data/quilmes.json',
 };
 
 export const contacto = {

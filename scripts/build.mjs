@@ -237,7 +237,7 @@ ${p.imagen ? '' : '<meta property="og:image:width" content="1200">\n<meta proper
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
 ${p.precargar ? `<link rel="preload" href="${p.precargar}" as="image" fetchpriority="high">` : ''}
-<link rel="preconnect" href="https://quilmes-sigma.vercel.app" crossorigin>
+<link rel="preconnect" href="${new URL(sitio.datosPartidos).origin}" crossorigin>
 <link rel="stylesheet" href="/css/estilos.css?v=${version}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
