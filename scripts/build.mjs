@@ -74,6 +74,7 @@ const simbolos = `
 <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 `;
 const escudoSimbolo = readFileSync(join(raiz, 'scripts', 'escudo-symbol.html'), 'utf8');
@@ -107,6 +108,7 @@ function encabezado(actual) {
     <div class="barra-sup-der">
       <a href="http://quilmesaclub.org.ar/" target="_blank" rel="noopener">Quilmes Atlético Club ${icono('externo', 'ico ico-chico')}</a>
       ${botonesRedes('redes redes-mini')}
+      <a class="acceso-panel" href="https://quilmes-hockey.sanity.studio" target="_blank" rel="noopener nofollow" title="Acceso del club" aria-label="Acceso del club: cargar novedades">${icono('persona')}</a>
     </div>
   </div>
 </div>

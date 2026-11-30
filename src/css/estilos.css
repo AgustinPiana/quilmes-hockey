@@ -631,3 +631,8 @@ html.listo .renglon > span { animation: lineaSube 1.05s cubic-bezier(.2, .8, .2,
 @media (prefers-reduced-motion: reduce) {
   .js .anim, .js .renglon > span, .js .sec-titulo.aparece h2 { opacity: 1; transform: none; clip-path: none; }
 }
+
+/* ---------- Acceso al panel (discreto) ---------- */
+.acceso-panel { display: grid; place-items: center; width: 28px; height: 28px; margin-left: 2px; padding-left: 12px; border-left: 1px solid rgba(255,255,255,.15); box-sizing: content-box; color: rgba(255,255,255,.45); transition: color .2s; }
+.acceso-panel .ico { width: 15px; height: 15px; }
+.acceso-panel:hover, .acceso-panel:focus-visible { color: #fff; }
